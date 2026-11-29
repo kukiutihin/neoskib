@@ -87,7 +87,7 @@ function M.setup()
 		"hls",
 		"ocamllsp",
 		"rust_analyzer",
-		-- "jdtls",
+		"jdtls",
 		"tinymist", -- installed by default
 	}
 
