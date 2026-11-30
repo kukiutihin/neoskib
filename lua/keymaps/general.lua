@@ -10,7 +10,7 @@ k("n", "<Esc>", "<cmd>nohlsearch<CR>", { desc = "Clear search highlight" })
 k("n", "<leader>h", "<C-w>h", { desc = "Focus left window" })
 k("n", "<leader>l", "<C-w>l", { desc = "Focus right window" })
 k("n", "<leader>j", "<C-w>j", { desc = "Focus bottom window" })
-k("n", "<leader>K", "<C-w>k", { desc = "Focus top window" })
+k("n", "<leader>k", "<C-w>k", { desc = "Focus top window" })
 
 -- Delete / paste without polluting the default register
 k({ "n", "v" }, "d", '"_d', { desc = "Delete without yanking" })

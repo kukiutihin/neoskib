@@ -1,3 +1,15 @@
+local function open_float(element)
+	local width = math.floor(vim.o.columns * 0.93)
+	local height = math.floor(vim.o.lines * 0.87)
+
+	require("dapui").float_element(element, {
+		width = width,
+		height = height,
+		enter = true,
+		position = "center",
+	})
+end
+
 return {
 	{
 		"rcarriga/nvim-dap-ui",
@@ -9,24 +21,14 @@ return {
 			{
 				"<leader>dc",
 				function()
-					require("dapui").float_element("console", {
-						width = 170,
-						height = 37,
-						enter = true,
-						position = "center",
-					})
+					open_float("console")
 				end,
 				desc = "Toggle DAP Console",
 			},
 			{
-				"<leader>dr",
+				"<leader>dt",
 				function()
-					require("dapui").float_element("repl", {
-						width = 170,
-						height = 37,
-						enter = true,
-						position = "center",
-					})
+					open_float("repl")
 				end,
 				desc = "Toggle DAP REPL",
 			},
