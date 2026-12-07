@@ -1,3 +1,28 @@
+local is_zoomed = false
+local saved_layout = nil
+
+local function restore_zoom()
+	if is_zoomed then
+		if saved_layout then
+			vim.cmd(saved_layout)
+		else
+			vim.cmd("wincmd =")
+		end
+		is_zoomed = false
+		saved_layout = nil
+	end
+end
+
+local function toggle_zoom()
+	if is_zoomed then
+		restore_zoom()
+	else
+		saved_layout = vim.fn.winrestcmd()
+		vim.cmd("wincmd _ | wincmd |")
+		is_zoomed = true
+	end
+end
+
 local function open_float(element)
 	local width = math.floor(vim.o.columns * 0.93)
 	local height = math.floor(vim.o.lines * 0.87)
@@ -32,6 +57,11 @@ return {
 				end,
 				desc = "Toggle DAP REPL",
 			},
+			{
+				"<leader>z",
+				toggle_zoom,
+				desc = "Toggle window fullscreen",
+			},
 		},
 		config = function()
 			local dap = require("dap")
@@ -45,6 +75,31 @@ return {
 			set_dapui_highlights()
 			vim.api.nvim_create_autocmd("ColorScheme", {
 				callback = set_dapui_highlights,
+			})
+
+			vim.keymap.set("n", "<Esc>", function()
+				restore_zoom()
+				vim.cmd("nohlsearch")
+			end, { desc = "Restore split layout or clear search highlight" })
+
+			vim.api.nvim_create_autocmd("FileType", {
+				pattern = {
+					"dap-repl",
+					"dapui_scopes",
+					"dapui_watches",
+					"dapui_stacks",
+					"dapui_breakpoints",
+					"dapui_console",
+				},
+				callback = function(ev)
+					vim.keymap.set("n", "<Esc>", restore_zoom, { buffer = ev.buf, nowait = true })
+					if ev.match == "dap-repl" then
+						vim.keymap.set("i", "<Esc>", function()
+							vim.cmd("stopinsert")
+							restore_zoom()
+						end, { buffer = ev.buf, nowait = true })
+					end
+				end,
 			})
 
 			dapui.setup({
@@ -72,9 +127,11 @@ return {
 				dapui.open()
 			end
 			dap.listeners.before.event_terminated.dapui_config = function()
+				restore_zoom()
 				dapui.close()
 			end
 			dap.listeners.before.event_exited.dapui_config = function()
+				restore_zoom()
 				dapui.close()
 			end
 		end,

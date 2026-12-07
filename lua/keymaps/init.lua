@@ -5,6 +5,7 @@ local modules = {
 	"keymaps.typst",
 	"keymaps.dap",
 	"keymaps.bufremove",
+	"keymaps.zoom",
 }
 
 for _, mod in ipairs(modules) do
