@@ -20,7 +20,7 @@ return {
 				tools = {
 					opts = {
 						default_tools = {
-							"files",
+							"buffer",
 						},
 						auto_submit_errors = true,
 						auto_submit_success = true,
@@ -38,7 +38,16 @@ return {
 						end,
 					},
 					schema = {
-						model = { default = "deepseek-flash" },
+						model = {
+							default = "deepseek-flash",
+							choices = {
+								["deepseek-flash"] = { opts = { can_reason = false } },
+								["deepseek-v4-pro"] = { opts = { can_reason = true } },
+							},
+						},
+						max_tokens = {
+							default = 16384,
+						},
 					},
 				})
 			end,
