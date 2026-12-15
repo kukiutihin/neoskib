@@ -14,9 +14,9 @@ return {
 	},
 
 	formatters = {
-		-- ["google-java-format"] = {
-		-- 	args = { "--aosp", "-" },
-		-- },
+		["google-java-format"] = {
+			args = { "--aosp", "-" },
+		},
 
 		clang_format = {
 			prepend_args = {

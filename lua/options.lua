@@ -1,6 +1,9 @@
 vim.g.mapleader = " "
 vim.g.maplocalleader = " "
 
+vim.opt.fillchars:append({ eob = " " })
+vim.o.winborder = "rounded"
+
 local v = vim.opt
 
 v.number = true

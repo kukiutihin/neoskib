@@ -11,11 +11,19 @@ return {
 				["<S-Tab>"] = { "select_prev", "fallback" },
 			},
 			completion = {
+				menu = {
+					border = "rounded",
+					winhighlight = "Normal:NormalFloat,FloatBorder:FloatBorder,CursorLine:BlinkCmpMenuSelection,Search:None",
+				},
+
 				documentation = {
 					auto_show = true,
+					treesitter_highlighting = true,
 					auto_show_delay_ms = 200,
+
 					window = {
-						border = "single",
+						border = "rounded",
+						winhighlight = "Normal:NormalFloat,FloatBorder:FloatBorder,EndOfBuffer:None",
 					},
 				},
 			},
