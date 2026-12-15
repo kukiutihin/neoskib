@@ -32,7 +32,11 @@ return {
 		adapters = {
 			deepseek = function()
 				return require("codecompanion.adapters").extend("deepseek", {
-					env = { api_key = "DEEPSEEK_API_KEY" },
+					env = {
+						api_key = function()
+							return os.getenv("DEEPSEEK_API_KEY")
+						end,
+					},
 					schema = {
 						model = { default = "deepseek-flash" },
 					},
