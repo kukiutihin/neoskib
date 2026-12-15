@@ -35,6 +35,17 @@ return {
 				["q"] = "actions.close",
 			},
 
+			confirmation = {
+				max_width = 0.9,
+				min_width = { 30, 0.2 },
+				max_height = 0.9,
+				min_height = { 3, 0.1 },
+				border = "rounded",
+				win_options = {
+					winblend = 0,
+				},
+			},
+
 			float = {
 				padding = 2,
 				max_width = 80,

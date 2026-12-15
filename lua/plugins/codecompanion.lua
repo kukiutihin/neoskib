@@ -10,7 +10,7 @@ return {
 				window = {
 					layout = "vertical",
 					position = "right",
-					width = 0.4,
+					width = 0.45,
 				},
 			},
 		},
