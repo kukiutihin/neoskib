@@ -30,27 +30,25 @@ return {
 			inline = { adapter = "deepseek" },
 		},
 		adapters = {
-			deepseek = function()
-				return require("codecompanion.adapters").extend("deepseek", {
-					env = {
-						api_key = function()
-							return os.getenv("DEEPSEEK_API_KEY")
-						end,
-					},
-					schema = {
-						model = {
-							default = "deepseek-flash",
-							choices = {
-								["deepseek-flash"] = { opts = { can_reason = false } },
-								["deepseek-v4-pro"] = { opts = { can_reason = true } },
+			http = {
+				deepseek = function()
+					return require("codecompanion.adapters").extend("deepseek", {
+						env = {
+							api_key = function()
+								return os.getenv("DEEPSEEK_API_KEY")
+							end,
+						},
+						parameters = {
+							parallel_tool_calls = false,
+						},
+						schema = {
+							max_tokens = {
+								default = 16384,
 							},
 						},
-						max_tokens = {
-							default = 16384,
-						},
-					},
-				})
-			end,
+					})
+				end,
+			},
 		},
 	},
 }
