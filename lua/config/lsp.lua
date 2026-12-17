@@ -20,7 +20,7 @@ function M.setup()
 		severity_sort = true,
 	})
 
-	-- Lua LSP (installed by default)
+	-- Lua LSP
 	vim.lsp.config("lua_ls", {
 		settings = {
 			Lua = {
@@ -34,33 +34,8 @@ function M.setup()
 		filetypes = { "haskell", "lhaskell", "cabal" },
 		settings = {
 			haskell = {
-				formattingProvider = "none",
+				formattingProvider = "fourmolu",
 				cabalFormattingProvider = "none",
-			},
-		},
-	})
-
-	-- Rust Analyzer
-	vim.lsp.config("rust-analyzer", {
-		settings = {
-			["rust-analyzer"] = {
-				cargo = {
-					buildScripts = { enable = true },
-					extraEnv = {
-						RUSTFLAGS = "--codegen force-frame-pointers=yes "
-							.. "--codegen relocation-model=dynamic-no-pic "
-							.. "--codegen debuginfo=full",
-					},
-				},
-				check = {
-					workspace = false,
-				},
-				diagnostics = {
-					enable = false,
-				},
-				inlayHints = {
-					enable = false,
-				},
 			},
 		},
 	})
@@ -68,19 +43,23 @@ function M.setup()
 	-- CMake LSP
 	vim.lsp.config("neocmake", {
 		init_options = {
-			format = { enable = false },
+			format = { enable = true },
 			lint = { enable = false },
 			scan_cmake_in_package = true,
 			semantic_token = false,
 		},
 	})
 
+	-- Typst LSP
+	vim.lsp.config("tinymist", {
+		settings = {
+			formatterMode = "typstyle",
+		},
+	})
+
 	-- Clangd (C / C++)
 	vim.lsp.config("clangd", {
-		on_init = function(client)
-			client.server_capabilities.documentFormattingProvider = false
-			client.server_capabilities.documentRangeFormattingProvider = false
-		end,
+		cmd = { "clangd", "--fallback-style=Google" },
 	})
 
 	-- Ocaml LSP
@@ -92,14 +71,13 @@ function M.setup()
 
 	-- Default setup for other servers - expect binaries available in PATH (managed by Nix)
 	local servers = {
-		"lua_ls", -- installed by default
+		"lua_ls",
 		"clangd",
+		"neocmake",
 		"hls",
 		"ocamllsp",
-		"neocmake",
-		"rust_analyzer",
 		"jdtls",
-		"tinymist", -- installed by default
+		"tinymist",
 	}
 
 	for _, srv in ipairs(servers) do

@@ -1,9 +1,6 @@
 local k = vim.keymap.set
 
 k({ "n", "v" }, "<leader>fs", function()
-	require("conform").format({
-		async = false,
-		lsp_format = "never",
-	})
+	vim.lsp.buf.format({ async = false })
 	vim.cmd("write")
-end, { desc = "Format (no LSP) and save buffer" })
+end, { desc = "Format and save buffer" })
