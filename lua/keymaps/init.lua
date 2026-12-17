@@ -6,7 +6,8 @@ local modules = {
 	"keymaps.dap",
 	"keymaps.bufremove",
 	"keymaps.zoom",
-	"keymaps.codecompanion"
+	"keymaps.codecompanion",
+	"keymaps.render-markdown"
 }
 
 for _, mod in ipairs(modules) do

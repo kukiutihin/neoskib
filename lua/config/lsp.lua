@@ -65,6 +65,16 @@ function M.setup()
 		},
 	})
 
+	-- CMake LSP
+	vim.lsp.config("neocmake", {
+		init_options = {
+			format = { enable = false },
+			lint = { enable = false },
+			scan_cmake_in_package = true,
+			semantic_token = false,
+		},
+	})
+
 	-- Clangd (C / C++)
 	vim.lsp.config("clangd", {
 		on_init = function(client)
@@ -86,6 +96,7 @@ function M.setup()
 		"clangd",
 		"hls",
 		"ocamllsp",
+		"neocmake",
 		"rust_analyzer",
 		"jdtls",
 		"tinymist", -- installed by default
